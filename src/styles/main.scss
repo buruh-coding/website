@@ -45,8 +45,27 @@ nav a { color: #f5f6ff; font-size: .875rem; text-decoration: none; }
 nav a:hover { color: #fff047; }
 .accent { color: #fff047; }
 
-.hero { padding: clamp(5rem, 11vw, 9rem) 0 clamp(5rem, 10vw, 8rem); max-width: 53rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(17rem, .9fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding: clamp(5rem, 11vw, 9rem) 0 clamp(5rem, 10vw, 8rem); }
+.hero-content { min-width: 0; }
 .hero-logo { display: block; width: min(100%, 22rem); height: auto; margin-bottom: 3rem; }
+.hero-scene { position: relative; display: grid; place-items: center; min-height: 24rem; isolation: isolate; }
+.scene-orbit { position: absolute; z-index: -1; width: 19rem; aspect-ratio: 1; border: 1px solid rgba(176, 191, 255, .2); border-radius: 50%; }
+.scene-orbit-one { transform: rotate(-25deg) scaleY(.55); }
+.scene-orbit-two { transform: rotate(35deg) scaleY(.55); }
+.discord-topics-card { position: relative; width: min(100%, 24rem); padding: 1.5rem; border: 1px solid #7583ae; background: #101d3a; box-shadow: 12px 12px 0 rgba(8, 17, 38, .65); transform: rotate(-2deg); }
+.discord-card-top { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
+.discord-mark { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; background: #fff047; color: #101b35; font-size: 1.35rem; font-weight: 700; }
+.scene-label { color: #fff047; font-size: .625rem; font-weight: 700; letter-spacing: .1em; }
+.discord-topics-card h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+.discord-channel-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.discord-channel-tags span { padding: .2rem .4rem; border: 1px solid #4d5c87; color: #c6cce3; font-size: .58rem; }
+.discord-chat-list { display: grid; gap: .65rem; }
+.chat-bubble { width: fit-content; max-width: 94%; margin: 0; padding: .7rem .8rem; border: 1px solid rgba(176, 191, 255, .3); background: #0d1b3e; }
+.chat-bubble:nth-child(even) { justify-self: end; border-color: #7583ae; background: #15264a; }
+.chat-bubble figcaption { margin-bottom: .35rem; color: #fff047; font-size: .65rem; font-weight: 700; }
+.chat-bubble blockquote { margin: 0; color: #f5f6ff; font-size: .7rem; line-height: 1.45; }
+.discord-card-link { display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(176, 191, 255, .25); color: #fff047; font-size: .8rem; font-weight: 700; text-decoration: none; }
+.discord-card-link:hover { text-shadow: 0 0 12px rgba(255, 240, 71, .7); }
 .eyebrow { color: #fff047; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -.05em; }
@@ -170,12 +189,19 @@ input[type="number"] { max-width: 10rem; }
     .community-banner { align-items: flex-start; flex-direction: column; }
 }
 
+@media (max-width: 850px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-scene { min-height: 21rem; }
+}
+
 @media (max-width: 420px) {
     .header-inner, .site-main, .site-footer { width: calc(100% - 2rem); }
     .brand { font-size: .8rem; }
     nav { gap: .75rem; }
     nav a { font-size: .75rem; }
     .section-heading { align-items: flex-start; flex-direction: column; }
+    .hero-scene { min-height: 19rem; }
+    .hero-project-card { padding: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
