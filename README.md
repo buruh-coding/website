@@ -23,6 +23,8 @@ day-of-week fields. Individual tools describe their input formats and limits.
 JSONPath supports RFC 9535 filters without executing JavaScript; the schema
 validator does not fetch remote references. Markdown previews omit images and render raw
 HTML as text. SVG previews use a sanitized subset without external resources.
+The Base64 image tool supports PNG, JPEG, GIF, WebP, and UTF-8 SVG without document types, up to 10 MiB.
+SVG previews are sanitized, while downloads preserve the original image bytes.
 
 ## 🚀 Project Structure
 
@@ -67,8 +69,8 @@ All commands are run from the root of the project, from a terminal:
 1. Discuss your idea in [Discord](https://discord.gg/V9aBp2KVZB) or open
    an issue before starting larger changes.
 2. Add a page under `src/pages/tools/` and an entry in `src/data/tools.ts` with
-   its slug, description, tags, and creator credit. The slug must match the page
-   URL. The shared utility pages are configured in `src/data/utilities.ts` and
+   its slug, description, tags, creator credit, and a distinct identifier hue in
+   degrees. The slug must match the page URL. The shared utility pages are configured in `src/data/utilities.ts` and
    use `src/scripts/utilities.js` to run their browser-side logic.
 3. Keep inputs in the browser where practical, explain any external requests,
    and provide accessible labels, keyboard controls, and clear errors. Link to

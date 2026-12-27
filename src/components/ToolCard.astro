@@ -9,8 +9,11 @@ interface Props {
 const { tool, index } = Astro.props;
 ---
 
-<a class="tool-card" href={`/tools/${tool.slug}/`}>
-	<div class="card-top"><span class="card-number">/{String(index + 1).padStart(2, "0")}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+<a class="tool-card" href={`/tools/${tool.slug}/`} style={`--tool-hue: ${tool.hue}deg`}>
+	<div class="card-top">
+		<span class="card-identifier"><span class="card-swatch" aria-hidden="true"></span><span class="card-number">/{String(index + 1).padStart(2, "0")}</span></span>
+		<span class="card-arrow" aria-hidden="true">↗</span>
+	</div>
 	<h3>{tool.name}</h3>
 	<p>{tool.description}</p>
 	<div class="tags">{tool.tags.map((tag) => <span>{tag}</span>)}</div>

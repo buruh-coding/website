@@ -1,0 +1,45 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import { tools } from "../../data/tools";
+const tool = tools.find((item) => item.slug === "base64-image")!;
+---
+
+<ToolLayout tool={tool}>
+	<p class="panel-note">Images stay in your browser. Supports PNG, JPEG, GIF, WebP, and UTF-8 SVG up to 10 MiB. SVG document types are not supported. SVG previews are sanitized; downloads preserve the original markup, which may contain active content.</p>
+	<section aria-labelledby="image-encode-heading">
+		<h2 id="image-encode-heading" class="image-tool-heading">Image to Base64</h2>
+		<form id="image-encode-form">
+			<label for="image-file">Image file</label>
+			<input id="image-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" required />
+			<div class="utility-field image-format">
+				<label for="image-format">Output format</label>
+				<select id="image-format"><option value="data-url">Data URL</option><option value="base64">Base64 only</option></select>
+			</div>
+			<div class="actions"><button class="button button-primary" type="submit">Encode image</button></div>
+			<p id="image-encode-status" class="status" role="status" aria-live="polite"></p>
+			<div id="image-encode-result" hidden>
+				<label for="image-encoded">Encoded result</label>
+				<textarea id="image-encoded" rows="7" spellcheck="false" readonly></textarea>
+				<button class="button button-secondary copy-button" id="image-encode-copy" type="button">Copy result</button>
+				<img id="image-encode-preview" class="image-preview" alt="Encoded image preview" />
+			</div>
+		</form>
+	</section>
+	<section class="image-tool-section" aria-labelledby="image-decode-heading">
+		<h2 id="image-decode-heading" class="image-tool-heading">Base64 to image</h2>
+		<form id="image-decode-form">
+			<label for="image-base64">Base64 or image data URL</label>
+			<textarea id="image-base64" rows="7" spellcheck="false" placeholder="data:image/png;base64,..." required></textarea>
+			<div class="actions"><button class="button button-primary" type="submit">Decode image</button></div>
+			<p id="image-decode-status" class="status" role="status" aria-live="polite"></p>
+			<div id="image-decode-result" hidden>
+				<p id="image-decode-info" class="panel-note"></p>
+				<img id="image-decode-preview" class="image-preview" alt="Decoded image preview" />
+				<a id="image-download" class="button button-secondary copy-button">Download original image</a>
+			</div>
+		</form>
+	</section>
+	<script>
+		import "../../scripts/base64-image.js";
+	</script>
+</ToolLayout>

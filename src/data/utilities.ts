@@ -89,7 +89,7 @@ export const utilities: Utility[] = [
 		fields: [{ name: "foreground", label: "Text color", type: "text", value: "#ffffff", required: true }, { name: "background", label: "Background color", type: "text", value: "#0f1d31", required: true }], action: "Check contrast",
 	},
 	{
-		slug: "qr-code-generator", note: "The QR code is generated locally. Longer text may not fit; scan the result before using it.",
+		slug: "qr-code-generator", note: "The QR code is generated locally with the Buruh Coding logo. Longer text may not fit; scan the result before using it.",
 		fields: [{ name: "input", label: "Text or URL", type: "textarea", required: true }], action: "Generate QR code",
 	},
 	{

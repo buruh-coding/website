@@ -101,6 +101,8 @@ h3 { font-size: 1.25rem; }
     p { color: #c6cce3; font-size: .875rem; }
 }
 .card-top { display: flex; justify-content: space-between; color: #fff047; margin-bottom: 2rem; }
+.card-identifier { display: inline-flex; align-items: center; gap: .5rem; }
+.card-swatch { width: 1.125rem; height: 1.125rem; border: 1px solid #7583ae; background: hsl(var(--tool-hue) 85% 55%); }
 .card-number { color: #aeb8db; font-size: .75rem; }
 .tool-card .project-creator { color: #aeb8db; font-size: .75rem; }
 .project-invite { border-style: dashed; }
@@ -150,6 +152,10 @@ input[type="number"] { max-width: 10rem; }
 .diff-cell.removed { background: #522836; }
 .diff-cell.added { background: #174535; }
 .qr-image { display: block; width: min(100%, 20rem); height: auto; background: #fff; }
+.image-tool-heading { font-size: 1.5rem; margin-bottom: 1.25rem; }
+.image-tool-section { border-top: 1px solid #506090; margin-top: 3rem; padding-top: 2rem; }
+.image-format { margin-top: 1.25rem; }
+.image-preview { display: block; max-width: 100%; max-height: 22rem; margin-top: 1.25rem; background: #fff; }
 .gradient-preview { min-height: 12rem; border: 1px solid #7583ae; }
 .shadow-stage { display: grid; place-items: center; min-height: 15rem; overflow: hidden; background: #d7dded; }
 .shadow-preview { width: 7rem; height: 7rem; background: #fff047; }

@@ -179,7 +179,24 @@ async function runUtility(slug, values, signal) {
 		}
 		case "qr-code-generator": {
 			const { default: QRCode } = await import("qrcode");
-			return { image: await QRCode.toDataURL(values.input, { errorCorrectionLevel: "M", width: 512, margin: 4 }) };
+			const canvas = document.createElement("canvas");
+			await QRCode.toCanvas(canvas, values.input, { errorCorrectionLevel: "H", width: 512, margin: 4 });
+			const logo = new Image();
+			logo.src = "/favicon.svg";
+			try {
+				await logo.decode();
+			} catch {
+				throw new Error("The Buruh Coding logo could not be loaded.");
+			}
+			const context = canvas.getContext("2d");
+			if (!context) throw new Error("Could not create the QR code image.");
+			const logoSize = 64;
+			const padding = 6;
+			const position = (canvas.width - logoSize) / 2;
+			context.fillStyle = "#fff";
+			context.fillRect(position - padding, position - padding, logoSize + padding * 2, logoSize + padding * 2);
+			context.drawImage(logo, position, position, logoSize, logoSize);
+			return { image: canvas.toDataURL("image/png") };
 		}
 		case "jsonpath-explorer":
 		case "json-schema-validator": {
