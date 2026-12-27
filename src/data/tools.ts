@@ -76,4 +76,52 @@ export const tools = [
 		slug: "css-unit-converter", name: "CSS Unit Converter",
 		description: "Convert px, rem, and em using explicit base sizes.", tags: ["CSS", "Converter"], creator: "Buruh Coding community",
 	},
+	{
+		slug: "jsonpath-explorer", name: "JSONPath Explorer",
+		description: "Find values and their paths in JSON data.", tags: ["JSON", "Query"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "json-schema-validator", name: "JSON Schema Validator",
+		description: "Validate JSON data against a JSON Schema.", tags: ["JSON", "Validation"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "http-status-lookup", name: "HTTP Status Lookup",
+		description: "Look up common HTTP status codes and their meanings.", tags: ["HTTP", "Reference"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "html-entity-converter", name: "HTML Entity Encoder / Decoder",
+		description: "Encode or decode HTML character entities.", tags: ["HTML", "Text"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "markdown-preview", name: "Markdown Preview",
+		description: "Preview Markdown and copy its sanitized HTML.", tags: ["Markdown", "Preview"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "css-gradient-generator", name: "CSS Gradient Generator",
+		description: "Create a linear gradient and copy its CSS.", tags: ["CSS", "Generator"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "box-shadow-generator", name: "Box Shadow Generator",
+		description: "Preview a CSS box shadow and copy its CSS.", tags: ["CSS", "Generator"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "svg-previewer", name: "SVG Previewer",
+		description: "Preview a sanitized SVG locally in your browser.", tags: ["SVG", "Preview"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "lorem-ipsum-generator", name: "Lorem Ipsum Generator",
+		description: "Generate placeholder words or paragraphs.", tags: ["Text", "Generator"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "mime-type-lookup", name: "MIME Type Lookup",
+		description: "Find MIME types by file extension or vice versa.", tags: ["MIME", "Reference"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "list-sorter", name: "List Sorter",
+		description: "Sort, trim, and deduplicate lines of text.", tags: ["Text", "List"], creator: "Buruh Coding community",
+	},
+	{
+		slug: "time-zone-planner", name: "Time Zone Planner",
+		description: "Compare a date and time across IANA time zones.", tags: ["Time", "Planner"], creator: "Buruh Coding community",
+	},
 ];

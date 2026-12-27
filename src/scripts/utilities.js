@@ -10,10 +10,15 @@ const qrImage = document.querySelector("#qr-image");
 const qrDownload = document.querySelector("#qr-download");
 let controller;
 let requestId = 0;
+let previewUrl;
 
 if (copy && output) setupCopy(copy, () => output.value, status);
 
 function clearResult() {
+	if (previewUrl) {
+		URL.revokeObjectURL(previewUrl);
+		previewUrl = undefined;
+	}
 	if (output) output.value = "";
 	if (copy) copy.disabled = true;
 	if (visual) {
@@ -37,9 +42,12 @@ form.addEventListener("change", invalidate);
 
 function testRegex(values, signal) {
 	if (values.pattern.length > 1000 || values.input.length > 50000) throw new Error("Pattern must be at most 1,000 characters and text at most 50,000 characters.");
+	return runWorker(new Worker(new URL("./regex-worker.js", import.meta.url), { type: "module" }), values, signal, 1000, "Expression took too long. Try a simpler pattern.");
+}
+
+function runWorker(worker, values, signal, duration, timeoutMessage) {
 	return new Promise((resolve, reject) => {
-		const worker = new Worker(new URL("./regex-worker.js", import.meta.url), { type: "module" });
-		const timeout = setTimeout(() => finish(() => reject(new Error("Expression took too long. Try a simpler pattern."))), 1000);
+		const timeout = setTimeout(() => finish(() => reject(new Error(timeoutMessage))), duration);
 		const abort = () => finish(() => reject(new Error("Cancelled.")));
 		const finish = (callback) => {
 			clearTimeout(timeout);
@@ -49,9 +57,42 @@ function testRegex(values, signal) {
 		};
 		signal.addEventListener("abort", abort, { once: true });
 		worker.onmessage = ({ data }) => finish(() => data.error ? reject(new Error(data.error)) : resolve(data));
-		worker.onerror = () => finish(() => reject(new Error("The regex worker could not run.")));
+		worker.onerror = () => finish(() => reject(new Error("The tool worker could not run.")));
 		worker.postMessage(values);
 	});
+}
+
+function renderPreview(preview) {
+	const heading = document.createElement("h2");
+	heading.textContent = "Preview";
+	visual.append(heading);
+	if (preview.type === "markdown") {
+		const content = document.createElement("div");
+		content.className = "markdown-preview";
+		content.innerHTML = preview.value;
+		visual.append(content);
+	} else if (preview.type === "svg") {
+		previewUrl = URL.createObjectURL(new Blob([preview.value], { type: "image/svg+xml" }));
+		const image = document.createElement("img");
+		image.className = "svg-preview";
+		image.alt = "Sanitized SVG preview";
+		image.src = previewUrl;
+		visual.append(image);
+	} else if (preview.type === "gradient") {
+		const sample = document.createElement("div");
+		sample.className = "gradient-preview";
+		sample.style.backgroundImage = preview.value;
+		visual.append(sample);
+	} else if (preview.type === "shadow") {
+		const stage = document.createElement("div");
+		stage.className = "shadow-stage";
+		const sample = document.createElement("div");
+		sample.className = "shadow-preview";
+		sample.style.boxShadow = preview.value;
+		stage.append(sample);
+		visual.append(stage);
+	}
+	visual.hidden = false;
 }
 
 function renderRegex(input, matches) {
@@ -140,6 +181,40 @@ async function runUtility(slug, values, signal) {
 			const { default: QRCode } = await import("qrcode");
 			return { image: await QRCode.toDataURL(values.input, { errorCorrectionLevel: "M", width: 512, margin: 4 }) };
 		}
+		case "jsonpath-explorer":
+		case "json-schema-validator": {
+			return runWorker(new Worker(new URL("./query-worker.js", import.meta.url), { type: "module" }), { ...values, slug }, signal, 3000, "Query took too long. Try a simpler input.");
+		}
+		case "http-status-lookup":
+		case "html-entity-converter":
+		case "lorem-ipsum-generator":
+		case "mime-type-lookup":
+		case "list-sorter":
+		case "time-zone-planner": {
+			const tools = await import("../utils/reference-tools.js");
+			if (slug === "http-status-lookup") return { text: tools.lookupHttpStatus(values.input) };
+			if (slug === "html-entity-converter") return { text: tools.convertHtmlEntities(values.input, values.mode) };
+			if (slug === "lorem-ipsum-generator") return { text: tools.generateLorem(values.mode, values.count) };
+			if (slug === "mime-type-lookup") return { text: tools.lookupMime(values.input) };
+			if (slug === "list-sorter") return { text: tools.sortList(values.input, values) };
+			return { text: tools.planTimeZones(values.input, values.zones) };
+		}
+		case "css-gradient-generator":
+		case "box-shadow-generator": {
+			const tools = await import("../utils/visual-tools.js");
+			if (slug === "css-gradient-generator") {
+				const value = tools.makeGradient(values.start, values.end, values.angle);
+				return { text: `background: ${value};`, preview: { type: "gradient", value } };
+			}
+			const value = tools.makeShadow(values.x, values.y, values.blur, values.spread, values.color, values.inset);
+			return { text: `box-shadow: ${value};`, preview: { type: "shadow", value } };
+		}
+		case "markdown-preview":
+		case "svg-previewer": {
+			const tools = await import("./previews.js");
+			const value = slug === "markdown-preview" ? tools.markdownHtml(values.input) : tools.sanitizedSvg(values.input);
+			return { text: value, preview: { type: slug === "markdown-preview" ? "markdown" : "svg", value } };
+		}
 		default: throw new Error("Unknown tool.");
 	}
 }
@@ -164,6 +239,7 @@ form.addEventListener("submit", async (event) => {
 			copy.disabled = !result.text;
 			if (result.rows) renderDiff(result.rows);
 			if (result.matches) renderRegex(values.input, result.matches);
+			if (result.preview) renderPreview(result.preview);
 		}
 		status.textContent = "Done.";
 	} catch (error) {

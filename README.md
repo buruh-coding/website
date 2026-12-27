@@ -20,6 +20,9 @@ in the browser; their inputs are not sent to a server. The cron explainer
 supports five numeric fields with wildcards, lists, ranges, and steps. Cron
 implementations may differ, especially in how they interpret day-of-month and
 day-of-week fields. Individual tools describe their input formats and limits.
+JSONPath supports RFC 9535 filters without executing JavaScript; the schema
+validator does not fetch remote references. Markdown previews omit images and render raw
+HTML as text. SVG previews use a sanitized subset without external resources.
 
 ## 🚀 Project Structure
 

@@ -101,4 +101,85 @@ export const utilities: Utility[] = [
 			{ name: "element", label: "Relevant font size (px)", type: "number", value: "16", required: true },
 		], action: "Convert units",
 	},
+	{
+		slug: "jsonpath-explorer", note: "Supports RFC 9535 JSONPath, including filters. JavaScript expressions are not supported; queries time out after three seconds. Numbers use JavaScript precision; unsafe integers are rejected.",
+		fields: [
+			{ name: "input", label: "JSON data", type: "textarea", value: '{"items":[{"name":"Buruh Coding"},{"name":"Toolbox"}]}', required: true },
+			{ name: "path", label: "JSONPath", type: "text", value: "$.items[*].name", required: true },
+		], action: "Find matches",
+	},
+	{
+		slug: "json-schema-validator", note: "Supports JSON Schema draft-07 (default), 2019-09, and 2020-12 with common formats. Remote references are not fetched. Validation times out after three seconds. Numbers use JavaScript precision; unsafe integers are rejected.",
+		fields: [
+			{ name: "schema", label: "JSON Schema", type: "textarea", value: '{"type":"object","properties":{"name":{"type":"string"}},"required":["name"]}', required: true },
+			{ name: "input", label: "JSON data", type: "textarea", value: '{"name":"Buruh Coding"}', required: true },
+		], action: "Validate",
+	},
+	{
+		slug: "http-status-lookup", note: "Look up common standard HTTP status codes; availability and behavior can vary between servers.",
+		fields: [{ name: "input", label: "HTTP status code", type: "text", value: "404", required: true }], action: "Look up",
+	},
+	{
+		slug: "html-entity-converter", note: "Encode text as HTML entities or decode HTML entities back into text.",
+		fields: [
+			{ name: "mode", label: "Action", type: "select", options: [{ value: "encode", label: "Encode" }, { value: "decode", label: "Decode" }] },
+			{ name: "input", label: "Text", type: "textarea", required: true },
+		], action: "Convert",
+	},
+	{
+		slug: "markdown-preview", note: "Raw HTML is shown as text; images are replaced by their alt text. The resulting HTML is sanitized.",
+		fields: [{ name: "input", label: "Markdown", type: "textarea", value: "# Hello, Buruh Coding!\n\nMake things **together**.", required: true }], action: "Preview Markdown",
+	},
+	{
+		slug: "css-gradient-generator", note: "Create a two-color linear gradient. Use #RGB or #RRGGBB colors and an angle in degrees.",
+		fields: [
+			{ name: "start", label: "Start color", type: "text", value: "#0f1d31", required: true },
+			{ name: "end", label: "End color", type: "text", value: "#fff047", required: true },
+			{ name: "angle", label: "Angle (degrees)", type: "number", value: "90", required: true },
+		], action: "Generate gradient",
+	},
+	{
+		slug: "box-shadow-generator", note: "Enter shadow dimensions in pixels and a #RGB or #RRGGBB color.",
+		fields: [
+			{ name: "x", label: "Horizontal offset (px)", type: "number", value: "4", required: true },
+			{ name: "y", label: "Vertical offset (px)", type: "number", value: "4", required: true },
+			{ name: "blur", label: "Blur radius (px)", type: "number", value: "12", required: true },
+			{ name: "spread", label: "Spread radius (px)", type: "number", value: "0", required: true },
+			{ name: "color", label: "Shadow color", type: "text", value: "#000000", required: true },
+			{ name: "inset", label: "Shadow position", type: "select", options: [{ value: "no", label: "Outside" }, { value: "yes", label: "Inset" }] },
+		], action: "Generate shadow",
+	},
+	{
+		slug: "svg-previewer", note: "Previews a sanitized SVG subset. Scripts, styles, animation, external resources, and embedded HTML are removed.",
+		fields: [{ name: "input", label: "SVG markup", type: "textarea", value: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="45" fill="#fff047"/></svg>', required: true }], action: "Preview SVG",
+	},
+	{
+		slug: "lorem-ipsum-generator", note: "Generate up to 3,000 words or 20 paragraphs of local placeholder text.",
+		fields: [
+			{ name: "mode", label: "Generate", type: "select", options: [{ value: "paragraphs", label: "Paragraphs" }, { value: "words", label: "Words" }] },
+			{ name: "count", label: "Number of words or paragraphs", type: "number", value: "3", required: true },
+		], action: "Generate text",
+	},
+	{
+		slug: "mime-type-lookup", note: "Search the local MIME database by extension, filename, or MIME type. Multiple MIME types can share an extension.",
+		fields: [{ name: "input", label: "Extension, filename, or MIME type", type: "text", value: "json", required: true }], action: "Look up",
+	},
+	{
+		slug: "list-sorter", note: "Sort lines lexically, optionally trimming and deduplicating. Empty lines are retained unless removed.",
+		fields: [
+			{ name: "input", label: "Lines", type: "textarea" },
+			{ name: "order", label: "Order", type: "select", options: [{ value: "asc", label: "Ascending" }, { value: "desc", label: "Descending" }, { value: "original", label: "Original order" }] },
+			{ name: "trim", label: "Trim whitespace", type: "select", options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] },
+			{ name: "unique", label: "Remove duplicates", type: "select", options: [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }] },
+			{ name: "ignoreCase", label: "Ignore case when sorting and deduplicating", type: "select", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+			{ name: "removeEmpty", label: "Remove empty lines", type: "select", options: [{ value: "no", label: "No" }, { value: "yes", label: "Yes" }] },
+		], action: "Process list",
+	},
+	{
+		slug: "time-zone-planner", note: "Enter an ISO 8601 date with Z or an explicit offset and up to 20 comma-separated IANA time zones. Daylight saving time is included.",
+		fields: [
+			{ name: "input", label: "Date and time with offset", type: "text", value: "2026-01-15T12:00:00Z", required: true },
+			{ name: "zones", label: "IANA time zones", type: "textarea", value: "Asia/Jakarta, Europe/London, America/New_York", required: true },
+		], action: "Compare time zones",
+	},
 ];
