@@ -61,7 +61,7 @@ All commands are run from the root of the project, from a terminal:
 
 ### Contributing a tool
 
-1. Discuss your idea in [Discord](https://discord.com/invite/PbrFrmdPk) or open
+1. Discuss your idea in [Discord](https://discord.gg/V9aBp2KVZB) or open
    an issue before starting larger changes.
 2. Add a page under `src/pages/tools/` and an entry in `src/data/tools.ts` with
    its slug, description, tags, and creator credit. The slug must match the page
