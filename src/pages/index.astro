@@ -1,27 +1,36 @@
 ---
-import "../styles/main.scss";
-
+import Layout from "../layouts/Layout.astro";
+import ToolCard from "../components/ToolCard.astro";
+import { tools } from "../data/tools";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<link rel="sitemap" href="/sitemap-index.xml" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Buruh Coding Internasional</title>
-	</head>
-	<body>
-		<div class="container">
-			<img src="/full_logo.svg" alt="Buruh Coding Internasional" class="logo" />
-			<br style="margin-top: 2rem;" />
-			<p>
-				Let's <a href="https://discord.com/invite/PbrFrmdPk">
-					Join our Discord
-				</a>!
-			</p>
+<Layout title="Buruh Coding Internasional" description="Buruh Coding Internasional is a community for programmers making a living. Connect, share, and build together.">
+	<section class="hero">
+		<img src="/full_logo.svg" alt="Buruh Coding Internasional" class="hero-logo" />
+		<p class="eyebrow">A community for people who code</p>
+		<h1 lang="id">Programmer<br /><span>nyari makan.</span></h1>
+		<p class="hero-translation">Programmers making a living.</p>
+		<p class="hero-copy">Buruh Coding Internasional is a community of people who code for a living. A place to connect, share what we're learning, and make things together.</p>
+		<div class="actions">
+			<a class="button button-primary" href="https://discord.com/invite/PbrFrmdPk">Join our Discord <span aria-hidden="true">↗</span></a>
+			<a class="button button-secondary" href="/tools/">Explore the toolbox <span aria-hidden="true">↗</span></a>
 		</div>
-	</body>
-</html>
+	</section>
+
+	<section class="community-banner" aria-labelledby="community-heading">
+		<div><p class="eyebrow">We're in this together</p><h2 id="community-heading">More than the code<span class="accent">.</span></h2><p>Work, ideas, questions, or the little things we make along the way: there's room to share them here.</p></div>
+		<a class="button button-secondary" href="https://discord.com/invite/PbrFrmdPk">Meet the community ↗</a>
+	</section>
+
+	<section class="section" aria-labelledby="featured-heading">
+		<div class="section-heading">
+			<div><p class="eyebrow">Made by the community</p><h2 id="featured-heading">Buruh Toolbox<span class="accent">.</span></h2></div>
+			<a class="text-link" href="/tools/">All tools →</a>
+		</div>
+		<p class="page-description">One way we share with each other: useful tools made by the community, for everyone.</p>
+		<div class="tool-grid">
+			{tools.map((tool, index) => <ToolCard tool={tool} index={index} />)}
+		</div>
+		<p class="tool-credit">Have a tool to share? <a href="https://github.com/buruh-coding/website#contributing-a-tool">Contribute to the toolbox ↗</a></p>
+	</section>
+</Layout>

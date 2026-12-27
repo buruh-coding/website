@@ -1,0 +1,49 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import { tools } from "../../data/tools";
+const tool = tools.find((item) => item.slug === "json-prettifier")!;
+---
+
+<ToolLayout tool={tool}>
+	<p class="panel-note">Your input stays in your browser. Formatting preserves numbers and duplicate keys.</p>
+	<form id="json-form">
+		<label for="json-input">Your JSON</label>
+		<textarea id="json-input" rows="9" spellcheck="false" placeholder='{"hello":"world"}' required></textarea>
+		<div class="actions"><button class="button button-primary" type="submit">Prettify JSON</button><button class="button button-secondary" type="reset">Clear</button></div>
+		<p id="json-status" class="status" role="status" aria-live="polite"></p>
+		<label for="json-output">Formatted result</label>
+		<textarea id="json-output" rows="9" spellcheck="false" readonly></textarea>
+		<button class="button button-secondary copy-button" id="json-copy" type="button" disabled>Copy result</button>
+	</form>
+	<script>
+		import { formatJson } from "../../utils/format-json.js";
+		import { setupCopy } from "../../scripts/copy";
+		const form = document.querySelector<HTMLFormElement>("#json-form")!;
+		const input = document.querySelector<HTMLTextAreaElement>("#json-input")!;
+		const output = document.querySelector<HTMLTextAreaElement>("#json-output")!;
+		const status = document.querySelector<HTMLElement>("#json-status")!;
+		const copy = document.querySelector<HTMLButtonElement>("#json-copy")!;
+		setupCopy(copy, () => output.value, status);
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			try {
+				output.value = formatJson(input.value);
+				copy.disabled = false;
+				status.textContent = "JSON formatted.";
+			} catch (error) {
+				output.value = "";
+				copy.disabled = true;
+				status.textContent = `Invalid JSON: ${error instanceof Error ? error.message : "Please check your input."}`;
+			}
+		});
+		input.addEventListener("input", () => {
+			output.value = "";
+			copy.disabled = true;
+			status.textContent = "";
+		});
+		form.addEventListener("reset", () => {
+			copy.disabled = true;
+			status.textContent = "";
+		});
+	</script>
+</ToolLayout>

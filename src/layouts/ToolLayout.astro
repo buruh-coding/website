@@ -1,0 +1,20 @@
+---
+import Layout from "./Layout.astro";
+import type { tools } from "../data/tools";
+
+interface Props {
+	tool: (typeof tools)[number];
+}
+const { tool } = Astro.props;
+---
+
+<Layout title={`${tool.name} | Buruh Toolbox`} description={tool.description}>
+	<div class="tool-page">
+		<a class="back-link" href="/tools/">← Back to toolbox</a>
+		<p class="eyebrow">Buruh Toolbox / {tool.tags[0]}</p>
+		<h1>{tool.name}<span class="accent">.</span></h1>
+		<p class="page-description">{tool.description}</p>
+		<div class="tool-panel"><noscript><p class="panel-note">This tool needs JavaScript enabled in your browser.</p></noscript><slot /></div>
+		<p class="tool-credit">Made by {tool.creator} · <a href="https://github.com/buruh-coding/website">View source ↗</a></p>
+	</div>
+</Layout>

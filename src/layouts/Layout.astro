@@ -1,0 +1,37 @@
+---
+import "../styles/main.scss";
+
+interface Props {
+	title: string;
+	description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<header class="site-header">
+			<div class="header-inner">
+				<a class="brand" href="/" aria-label="Buruh Coding Internasional home"><img src="/favicon.svg" alt="" /><span>buruhcoding<span class="accent">.id</span></span></a>
+				<nav aria-label="Main navigation"><a href="/tools/">Toolbox</a><a href="https://discord.com/invite/PbrFrmdPk">Discord ↗</a></nav>
+			</div>
+		</header>
+		<main id="main" class="site-main"><slot /></main>
+		<footer class="site-footer">
+			<span>Made with <span class="accent">♥</span> by Buruh Coding Internasional</span>
+			<a href="https://github.com/buruh-coding/website">Source on GitHub ↗</a>
+		</footer>
+	</body>
+</html>

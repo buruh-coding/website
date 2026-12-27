@@ -1,0 +1,48 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import { tools } from "../../data/tools";
+const tool = tools.find((item) => item.slug === "uuid-generator")!;
+---
+
+<ToolLayout tool={tool}>
+	<p class="panel-note">Generated locally using your browser's secure random number generator.</p>
+	<form id="uuid-form">
+		<label for="uuid-count">How many? <span class="label-hint">(1–100)</span></label>
+		<input id="uuid-count" type="number" min="1" max="100" step="1" value="1" required />
+		<div class="actions"><button class="button button-primary" type="submit">Generate UUIDs</button></div>
+		<p id="uuid-status" class="status" role="status" aria-live="polite"></p>
+		<label for="uuid-output">Generated UUIDs</label>
+		<textarea id="uuid-output" rows="7" spellcheck="false" readonly></textarea>
+		<button class="button button-secondary copy-button" id="uuid-copy" type="button" disabled>Copy result</button>
+	</form>
+	<script>
+		import { setupCopy } from "../../scripts/copy";
+		const form = document.querySelector<HTMLFormElement>("#uuid-form")!;
+		const count = document.querySelector<HTMLInputElement>("#uuid-count")!;
+		const output = document.querySelector<HTMLTextAreaElement>("#uuid-output")!;
+		const status = document.querySelector<HTMLElement>("#uuid-status")!;
+		const copy = document.querySelector<HTMLButtonElement>("#uuid-copy")!;
+		setupCopy(copy, () => output.value, status);
+		count.addEventListener("input", () => {
+			output.value = "";
+			copy.disabled = true;
+			status.textContent = "";
+		});
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			output.value = "";
+			copy.disabled = true;
+			if (!globalThis.crypto?.randomUUID) {
+				status.textContent = "Secure UUID generation is unavailable. Use a modern browser over HTTPS.";
+				return;
+			}
+			try {
+				output.value = Array.from({ length: Number(count.value) }, () => crypto.randomUUID()).join("\n");
+				copy.disabled = false;
+				status.textContent = "UUIDs generated.";
+			} catch {
+				status.textContent = "Could not generate UUIDs. Please try again.";
+			}
+		});
+	</script>
+</ToolLayout>

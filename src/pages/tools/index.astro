@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ToolCard from "../../components/ToolCard.astro";
+import { tools } from "../../data/tools";
+---
+
+<Layout title="Buruh Toolbox | Buruh Coding Internasional" description="Discover useful developer tools made by the Buruh Coding community.">
+	<section class="section directory">
+		<p class="eyebrow">Little tools, lots of love</p>
+		<h1>Browse the toolbox<span class="accent">.</span></h1>
+		<p class="page-description">Useful little things, built by the community. Find what you need and get back to making things.</p>
+		<label for="tool-search">Search tools</label>
+		<input id="tool-search" class="search-input" type="search" placeholder="Search by name, description, or tag..." autocomplete="off" />
+		<div class="tool-grid" id="tool-list">
+			{tools.map((tool, index) => <ToolCard tool={tool} index={index} />)}
+		</div>
+		<p id="no-results" class="empty-state" hidden>No tools found. Try a different search.</p>
+	</section>
+	<script>
+		const search = document.querySelector<HTMLInputElement>("#tool-search");
+		const cards = document.querySelectorAll<HTMLAnchorElement>("#tool-list .tool-card");
+		const empty = document.querySelector<HTMLElement>("#no-results");
+		if (search && empty) {
+			search.addEventListener("input", () => {
+				const query = search.value.trim().toLowerCase();
+				let visible = 0;
+				cards.forEach((card) => {
+					const matches = (card.textContent ?? "").toLowerCase().includes(query);
+					card.hidden = !matches;
+					if (matches) visible++;
+				});
+				empty.hidden = visible !== 0;
+			});
+		}
+	</script>
+</Layout>

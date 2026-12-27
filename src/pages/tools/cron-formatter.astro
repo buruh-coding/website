@@ -1,0 +1,46 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import { tools } from "../../data/tools";
+const tool = tools.find((item) => item.slug === "cron-formatter")!;
+---
+
+<ToolLayout tool={tool}>
+	<p class="panel-note">Five numeric fields: minute, hour, day of month, month, day of week. Supports <code>*</code>, lists, ranges, and steps.</p>
+	<form id="cron-form">
+		<label for="cron-input">Cron expression</label>
+		<input id="cron-input" type="text" spellcheck="false" autocomplete="off" placeholder="*/15 * * * *" required />
+		<div class="actions"><button class="button button-primary" type="submit">Explain cron</button></div>
+		<p id="cron-status" class="status" role="status" aria-live="polite"></p>
+		<label for="cron-output">Explanation</label>
+		<textarea id="cron-output" rows="4" readonly></textarea>
+		<button class="button button-secondary copy-button" id="cron-copy" type="button" disabled>Copy result</button>
+	</form>
+	<p class="panel-note detail-note">Times use the timezone of the system running the cron job. Cron implementations can differ; check your scheduler's syntax and day-field behavior.</p>
+	<script>
+		import { explainCron } from "../../utils/explain-cron.js";
+		import { setupCopy } from "../../scripts/copy";
+		const form = document.querySelector<HTMLFormElement>("#cron-form")!;
+		const input = document.querySelector<HTMLInputElement>("#cron-input")!;
+		const output = document.querySelector<HTMLTextAreaElement>("#cron-output")!;
+		const status = document.querySelector<HTMLElement>("#cron-status")!;
+		const copy = document.querySelector<HTMLButtonElement>("#cron-copy")!;
+		setupCopy(copy, () => output.value, status);
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			try {
+				output.value = explainCron(input.value);
+				copy.disabled = false;
+				status.textContent = "Expression explained.";
+			} catch (error) {
+				output.value = "";
+				copy.disabled = true;
+				status.textContent = `Invalid or unsupported expression: ${error instanceof Error ? error.message : String(error)}`;
+			}
+		});
+		input.addEventListener("input", () => {
+			output.value = "";
+			copy.disabled = true;
+			status.textContent = "";
+		});
+	</script>
+</ToolLayout>
