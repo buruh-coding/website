@@ -15,6 +15,7 @@ import { tools } from "../../data/tools";
 			{tools.map((tool, index) => <ToolCard tool={tool} index={index} />)}
 		</div>
 		<p id="no-results" class="empty-state" hidden>No tools found. Try a different search.</p>
+		<p class="tool-credit">Have a tool to share? <a href="https://discord.com/invite/PbrFrmdPk">Tell us on Discord</a> or <a href="https://github.com/buruh-coding/website#contributing-a-tool">contribute on GitHub ↗</a>.</p>
 	</section>
 	<script>
 		const search = document.querySelector<HTMLInputElement>("#tool-search");

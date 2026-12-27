@@ -85,6 +85,7 @@ h3 { font-size: 1.25rem; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
 .text-link, .back-link { font-size: .875rem; text-decoration: none; }
 .tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .tool-card {
     min-height: 15rem;
     display: flex;
@@ -101,6 +102,9 @@ h3 { font-size: 1.25rem; }
 }
 .card-top { display: flex; justify-content: space-between; color: #fff047; margin-bottom: 2rem; }
 .card-number { color: #aeb8db; font-size: .75rem; }
+.tool-card .project-creator { color: #aeb8db; font-size: .75rem; }
+.project-invite { border-style: dashed; }
+.project-link { margin-top: auto; color: #fff047; font-size: .875rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
 .tags span { border: 1px solid #4d5c87; padding: .2rem .5rem; color: #c6cce3; font-size: .7rem; }
 .community-banner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; border: 1px solid #506090; background: rgba(13, 27, 62, .92); padding: clamp(1.5rem, 4vw, 3rem); margin-bottom: 6rem; }
@@ -120,7 +124,7 @@ h3 { font-size: 1.25rem; }
 .tool-credit { margin-top: 1.5rem; }
 label { display: block; font-size: .875rem; font-weight: 700; margin-bottom: .5rem; }
 .label-hint { color: #c6cce3; font-weight: 400; }
-input, textarea {
+input, textarea, select {
     width: 100%;
     border: 1px solid #7583ae;
     border-radius: 0;
@@ -136,9 +140,19 @@ input[type="number"] { max-width: 10rem; }
 .status { min-height: 1.5em; margin: 1rem 0; color: #fff047; font-size: .875rem; overflow-wrap: anywhere; }
 .copy-button { margin-top: 1rem; }
 .empty-state { color: #c6cce3; padding-top: 1rem; }
+.utility-field + .utility-field { margin-top: 1.25rem; }
+.utility-visual { margin-top: 2rem; }
+.utility-visual h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+.regex-preview, .diff-cell { margin: 0; padding: .5rem; background: #080f24; color: #fff; font: inherit; font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.regex-preview mark { background: #fff047; color: #101b35; }
+.diff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #506090; }
+.diff-grid strong { padding: .5rem; background: #0d1b3e; font-size: .875rem; }
+.diff-cell.removed { background: #522836; }
+.diff-cell.added { background: #174535; }
+.qr-image { display: block; width: min(100%, 20rem); height: auto; background: #fff; }
 
 @media (max-width: 700px) {
-    .tool-grid { grid-template-columns: 1fr; }
+    .tool-grid, .project-grid { grid-template-columns: 1fr; }
     .tool-card { min-height: 12rem; }
     .community-banner { align-items: flex-start; flex-direction: column; }
 }

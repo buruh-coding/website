@@ -1,0 +1,53 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import { tools } from "../../data/tools";
+import { utilities } from "../../data/utilities";
+
+export function getStaticPaths() {
+	return utilities.map((utility) => {
+		const tool = tools.find((item) => item.slug === utility.slug);
+		if (!tool) throw new Error(`Missing catalog entry for ${utility.slug}`);
+		return { params: { utility: utility.slug }, props: { utility, tool } };
+	});
+}
+
+const { utility, tool } = Astro.props;
+---
+
+<ToolLayout tool={tool}>
+	<p class="panel-note">{utility.note} Your input stays in your browser.</p>
+	<form id="utility-form" data-utility={utility.slug}>
+		{utility.fields.map((field) => (
+			<div class="utility-field">
+				<label for={`utility-${field.name}`}>{field.label}</label>
+				{field.type === "textarea" ? (
+					<textarea id={`utility-${field.name}`} name={field.name} rows="7" spellcheck="false" placeholder={field.placeholder} required={field.required}>{field.value ?? ""}</textarea>
+				) : field.type === "select" ? (
+					<select id={`utility-${field.name}`} name={field.name}>
+						{field.options?.map((option) => <option value={option.value}>{option.label}</option>)}
+					</select>
+				) : (
+					<input id={`utility-${field.name}`} name={field.name} type={field.type} value={field.value} placeholder={field.placeholder} required={field.required} step={field.type === "number" ? "any" : undefined} />
+				)}
+			</div>
+		))}
+		<div class="actions"><button class="button button-primary" type="submit">{utility.action}</button></div>
+		<p id="utility-status" class="status" role="status" aria-live="polite"></p>
+		{utility.slug === "qr-code-generator" ? (
+			<div id="qr-result" hidden>
+				<img id="qr-image" class="qr-image" alt="Generated QR code" />
+				<a id="qr-download" class="button button-secondary copy-button" download="buruh-qr.png">Download PNG</a>
+			</div>
+		) : (
+			<>
+				<label for="utility-output">Result</label>
+				<textarea id="utility-output" rows="7" spellcheck="false" readonly></textarea>
+				<button class="button button-secondary copy-button" id="utility-copy" type="button" disabled>Copy result</button>
+				<div id="utility-visual" class="utility-visual" hidden></div>
+			</>
+		)}
+	</form>
+	<script>
+		import "../../scripts/utilities.js";
+	</script>
+</ToolLayout>
